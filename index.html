@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Page Content Generator</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generate professional Contact Us, Terms & Conditions, Privacy Policy, and About Us pages</h1>
+         <form id="generator-form">
+            <div class="form-section">
+                <h2>Website Information</h2>
+                <label for="website-url">Website URL:</label>
+                <input type="text" id="website-url" required>
+
+                <label for="website-name">Website Name:</label>
+                <input type="text" id="website-name" required>
+
+                <label for="entity-type">Entity Type:</label>
+                <select id="entity-type" required>
+                    <option value="Business">Business</option>
+                    <option value="Individual">Individual</option>
+                </select>
+
+                <label for="website-type">Website or App?</label>
+                <select id="website-type" required>
+                    <option value="Website">Website</option>
+                    <option value="App">App</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <h2>Contact Information</h2>
+                <label for="country">Country:</label>
+                <input type="text" id="country" required>
+
+                <label for="contact-email">Contact Email:</label>
+                <input type="email" id="contact-email" required>
+
+                <label for="contact-mobile">Contact Mobile Number:</label>
+                <input type="tel" id="contact-mobile">
+
+                <label for="address">Address:</label>
+                <input type="text" id="address" required>
+
+                <label for="contact-tc">How can users contact you for Terms & Conditions questions?</label>
+                <select id="contact-tc" required>
+                    <option value="email">By email</option>
+                    <option value="phone">By phone number</option>
+                    <option value="page">By visiting a page on our website</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <h2>User & Content Options</h2>
+                <label for="accounts">Can users create accounts?</label>
+                <select id="accounts" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="user-content">Can users create and/or upload content?</label>
+                <select id="user-content" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="buy-goods">Can users buy goods?</label>
+                <select id="buy-goods" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="subscriptions">Do you offer subscription plans?</label>
+                <select id="subscriptions" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="trademark-property">Do you want to make it clear that your own content & trademarks are your exclusive property?</label>
+                <select id="trademark-property" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="use-feedback">If users provide you feedback & suggestions, do you want to use this feedback without compensation or credits given?</label>
+                <select id="use-feedback" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+
+                <label for="promotions">Do you plan to offer promotions, contests, sweepstakes?</label>
+                <select id="promotions" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <h2>Privacy Policy Information</h2>
+                <label>What kind of personal information do you collect?</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="personal-info" value="Email address"> Email address</label>
+                    <label><input type="checkbox" name="personal-info" value="First name and last name"> First name and last name</label>
+                    <label><input type="checkbox" name="personal-info" value="Phone number"> Phone number</label>
+                    <label><input type="checkbox" name="personal-info" value="Address"> Address</label>
+                    <label><input type="checkbox" name="personal-info" value="State"> State</label>
+                    <label><input type="checkbox" name="personal-info" value="Province"> Province</label>
+                    <label><input type="checkbox" name="personal-info" value="ZIP/Postal code"> ZIP/Postal code</label>
+                    <label><input type="checkbox" name="personal-info" value="City"> City</label>
+                    <label><input type="checkbox" name="personal-info" value="Social Media Profile information"> Social Media Profile information</label>
+                    <label><input type="checkbox" name="personal-info" value="Others"> Others</label>
+                </div>
+
+                <label for="contact-pp">How can users contact you for Privacy Policy questions?</label>
+                <select id="contact-pp" required>
+                    <option value="email">By email</option>
+                    <option value="page">By visiting a page on our website</option>
+                    <option value="phone">By phone number</option>
+                    <option value="post">By sending post mail</option>
+                </select>
+            </div>
+
+            <button type="submit">Generate Pages</button>
+        </form>
+
+        <div id="results" class="hidden">
+            <div class="page-output">
+                <h2>Contact Us</h2>
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="showContent('contact-text', this)">Text</button>
+                    <button class="tab-button" onclick="showContent('contact-html', this)">HTML Code</button>
+                </div>
+                <div class="tab-content active" id="contact-text">
+                    <div class="copy-container">
+                        <textarea readonly id="contact-text-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('contact-text-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-content" id="contact-html">
+                    <div class="copy-container">
+                        <textarea readonly id="contact-html-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('contact-html-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-output">
+                <h2>About Us</h2>
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="showContent('about-text', this)">Text</button>
+                    <button class="tab-button" onclick="showContent('about-html', this)">HTML Code</button>
+                </div>
+                <div class="tab-content active" id="about-text">
+                    <div class="copy-container">
+                        <textarea readonly id="about-text-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('about-text-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-content" id="about-html">
+                    <div class="copy-container">
+                        <textarea readonly id="about-html-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('about-html-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-output">
+                <h2>Terms & Conditions</h2>
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="showContent('terms-text', this)">Text</button>
+                    <button class="tab-button" onclick="showContent('terms-html', this)">HTML Code</button>
+                </div>
+                <div class="tab-content active" id="terms-text">
+                    <div class="copy-container">
+                        <textarea readonly id="terms-text-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('terms-text-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-content" id="terms-html">
+                    <div class="copy-container">
+                        <textarea readonly id="terms-html-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('terms-html-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-output">
+                <h2>Privacy Policy</h2>
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="showContent('privacy-text', this)">Text</button>
+                    <button class="tab-button" onclick="showContent('privacy-html', this)">HTML Code</button>
+                </div>
+                <div class="tab-content active" id="privacy-text">
+                    <div class="copy-container">
+                        <textarea readonly id="privacy-text-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('privacy-text-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-content" id="privacy-html">
+                    <div class="copy-container">
+                        <textarea readonly id="privacy-html-output"></textarea>
+                        <button class="copy-btn" onclick="copyContent('privacy-html-output')" title="Copy to clipboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
